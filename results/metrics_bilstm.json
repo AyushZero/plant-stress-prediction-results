@@ -1,0 +1,152 @@
+{
+  "model": "bilstm",
+  "metrics": {
+    "accuracy": 0.6287623762376238,
+    "macro_precision": 0.21901639786938118,
+    "macro_recall": 0.27200354002969424,
+    "macro_f1": 0.21090032867162747,
+    "weighted_f1": 0.7034007715666067,
+    "adjacent_accuracy": 0.7842574257425743,
+    "mean_absolute_severity_error": 0.8183663366336633,
+    "extreme_false_alarm_rate": 0.06613861386138614,
+    "confusion_matrix": [
+      [
+        12014,
+        1722,
+        1033,
+        575,
+        871,
+        465
+      ],
+      [
+        590,
+        458,
+        306,
+        213,
+        345,
+        184
+      ],
+      [
+        100,
+        121,
+        125,
+        177,
+        238,
+        226
+      ],
+      [
+        10,
+        27,
+        18,
+        80,
+        161,
+        54
+      ],
+      [
+        2,
+        0,
+        6,
+        29,
+        24,
+        10
+      ],
+      [
+        0,
+        0,
+        9,
+        0,
+        7,
+        0
+      ]
+    ],
+    "classification_report": {
+      "No Stress (None)": {
+        "precision": 0.9447939603648946,
+        "recall": 0.7202637889688249,
+        "f1-score": 0.8173901211049123,
+        "support": 16680.0
+      },
+      "Abnormally Dry (D0)": {
+        "precision": 0.19673539518900343,
+        "recall": 0.21851145038167938,
+        "f1-score": 0.2070524412296564,
+        "support": 2096.0
+      },
+      "Moderate Drought (D1)": {
+        "precision": 0.08350033400133601,
+        "recall": 0.12664640324214793,
+        "f1-score": 0.10064412238325282,
+        "support": 987.0
+      },
+      "Severe Drought (D2)": {
+        "precision": 0.074487895716946,
+        "recall": 0.22857142857142856,
+        "f1-score": 0.11235955056179775,
+        "support": 350.0
+      },
+      "Extreme Drought (D3)": {
+        "precision": 0.014580801944106925,
+        "recall": 0.3380281690140845,
+        "f1-score": 0.027955736750145604,
+        "support": 71.0
+      },
+      "Exceptional Drought (D4)": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 16.0
+      },
+      "accuracy": 0.6287623762376238,
+      "macro avg": {
+        "precision": 0.21901639786938118,
+        "recall": 0.27200354002969424,
+        "f1-score": 0.21090032867162747,
+        "support": 20200.0
+      },
+      "weighted avg": {
+        "precision": 0.8059921523416275,
+        "recall": 0.6287623762376238,
+        "f1-score": 0.7034007715666067,
+        "support": 20200.0
+      }
+    },
+    "per_class": {
+      "No Stress (None)": {
+        "precision": 0.9447939603648946,
+        "recall": 0.7202637889688249,
+        "f1": 0.8173901211049123,
+        "support": 16680
+      },
+      "Abnormally Dry (D0)": {
+        "precision": 0.19673539518900343,
+        "recall": 0.21851145038167938,
+        "f1": 0.2070524412296564,
+        "support": 2096
+      },
+      "Moderate Drought (D1)": {
+        "precision": 0.08350033400133601,
+        "recall": 0.12664640324214793,
+        "f1": 0.10064412238325282,
+        "support": 987
+      },
+      "Severe Drought (D2)": {
+        "precision": 0.074487895716946,
+        "recall": 0.22857142857142856,
+        "f1": 0.11235955056179775,
+        "support": 350
+      },
+      "Extreme Drought (D3)": {
+        "precision": 0.014580801944106925,
+        "recall": 0.3380281690140845,
+        "f1": 0.027955736750145604,
+        "support": 71
+      },
+      "Exceptional Drought (D4)": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 16
+      }
+    }
+  }
+}
