@@ -1,0 +1,82 @@
+# ============================================================
+# FULL-SCALE EXPERIMENT CONFIGURATION
+# ============================================================
+
+experiment:
+  name: "plant_stress_full"
+  seed: 42
+  mode: "full"
+
+dataset:
+  kaggle_id: "cdminix/us-drought-meteorological-data"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  train_file: "train_timeseries.csv"
+  val_file: "validation_timeseries.csv"
+  test_file: "test_timeseries.csv"
+  soil_file: "soil_data.csv"
+  # Subset for memory management (None = use all)
+  train_counties: null        # null = all ~3108 counties
+  sample_frac: null           # null = no subsampling
+
+preprocessing:
+  window_size: 16             # days of history
+  horizon: 7                  # days ahead to predict
+  stride: 7                   # step between windows (weekly)
+  scale_method: "standard"    # standard | minmax | robust
+  handle_missing: "forward_fill"
+  include_soil: true
+  drop_no_label_rows: true
+
+target:
+  column: "score"
+  num_classes: 6
+  class_names:
+    - "No Stress (None)"
+    - "Abnormally Dry (D0)"
+    - "Moderate Drought (D1)"
+    - "Severe Drought (D2)"
+    - "Extreme Drought (D3)"
+    - "Exceptional Drought (D4)"
+
+model:
+  type: "residual_bilstm_attention"
+  input_size: null            # auto-detected from data
+  hidden_size: 128
+  num_layers: 2
+  dropout: 0.3
+  residual: true
+  attention_heads: 1          # 1 = simple additive attention
+
+training:
+  epochs: 50
+  batch_size: 512
+  optimizer: "adam"
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-4
+  scheduler: "cosine"        # cosine | step | none
+  early_stopping_patience: 8
+  early_stopping_metric: "val_macro_f1"
+  class_weighting: true      # address class imbalance
+  gradient_clip: 1.0
+  checkpoint_dir: "artifacts/models"
+  log_dir: "artifacts/logs"
+
+evaluation:
+  metrics:
+    - "accuracy"
+    - "macro_precision"
+    - "macro_recall"
+    - "macro_f1"
+    - "weighted_f1"
+    - "confusion_matrix"
+  save_predictions: true
+  predictions_file: "artifacts/metrics/test_predictions.csv"
+
+explainability:
+  shap_background_samples: 200
+  shap_explain_samples: 500
+  attention_plot_samples: 10
+  save_shap_values: true
+  shap_output_dir: "artifacts/figures"
+  attention_output_dir: "artifacts/figures"

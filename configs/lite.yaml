@@ -1,0 +1,82 @@
+# ============================================================
+# LIGHTWEIGHT EXPERIMENT CONFIGURATION
+# ============================================================
+
+experiment:
+  name: "plant_stress_lite"
+  seed: 42
+  mode: "lite"
+
+dataset:
+  kaggle_id: "cdminix/us-drought-meteorological-data"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  train_file: "train_timeseries.csv"
+  val_file: "validation_timeseries.csv"
+  test_file: "test_timeseries.csv"
+  soil_file: "soil_data.csv"
+  # Use a random subset of counties to reduce scale
+  train_counties: 200         # out of ~3108
+  sample_frac: null
+
+preprocessing:
+  window_size: 16
+  horizon: 7
+  stride: 7
+  scale_method: "standard"
+  handle_missing: "forward_fill"
+  include_soil: true
+  drop_no_label_rows: true
+
+target:
+  column: "score"
+  num_classes: 6
+  class_names:
+    - "No Stress (None)"
+    - "Abnormally Dry (D0)"
+    - "Moderate Drought (D1)"
+    - "Severe Drought (D2)"
+    - "Extreme Drought (D3)"
+    - "Exceptional Drought (D4)"
+
+model:
+  type: "residual_bilstm_attention"
+  input_size: null
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.3
+  residual: true
+  attention_heads: 1
+
+training:
+  epochs: 20
+  batch_size: 256
+  optimizer: "adam"
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-4
+  scheduler: "cosine"
+  early_stopping_patience: 5
+  early_stopping_metric: "val_macro_f1"
+  class_weighting: true
+  gradient_clip: 1.0
+  checkpoint_dir: "artifacts/models"
+  log_dir: "artifacts/logs"
+
+evaluation:
+  metrics:
+    - "accuracy"
+    - "macro_precision"
+    - "macro_recall"
+    - "macro_f1"
+    - "weighted_f1"
+    - "confusion_matrix"
+  save_predictions: true
+  predictions_file: "artifacts/metrics/test_predictions_lite.csv"
+
+explainability:
+  shap_background_samples: 50
+  shap_explain_samples: 100
+  attention_plot_samples: 5
+  save_shap_values: true
+  shap_output_dir: "artifacts/figures"
+  attention_output_dir: "artifacts/figures"

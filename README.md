@@ -34,3 +34,46 @@ The model correctly identified 26 of 71 extreme drought cases (D3), but only 2.3
 ### Training and validation
 
 ![Training curves](figures/training_curves_residual_bilstm_attention.png)
+
+## Additional figures and run artifacts
+
+![Five-model Macro F1 comparison](figures/model_comparison_macro_f1.png)
+
+- **Confusion matrices:** [LSTM](figures/confusion_matrix_lstm.png) · [BiLSTM](figures/confusion_matrix_bilstm.png) · [BiLSTM + attention](figures/confusion_matrix_bilstm_attention.png) · [Residual BiLSTM + attention](figures/confusion_matrix_residual_bilstm_attention.png)
+- **Training curves:** [LSTM](figures/training_curves_lstm.png) · [BiLSTM](figures/training_curves_bilstm.png) · [BiLSTM + attention](figures/training_curves_bilstm_attention.png) · [Residual BiLSTM + attention](figures/training_curves_residual_bilstm_attention.png)
+- **Training histories:** [LSTM](results/history_lstm.json) · [BiLSTM](results/history_bilstm.json) · [BiLSTM + attention](results/history_bilstm_attention.json) · [Residual BiLSTM + attention](results/history_residual_bilstm_attention.json)
+- **Dataset metadata:** [49 feature columns](results/feature_cols.json) · [inspection report](results/inspection_report.json) (actual CSV date ranges are `2000-01-01`–`2016-12-31`, `2017-01-01`–`2018-12-31`, and `2019-01-01`–`2020-12-31`; the static split label strings in `data_inspection.py` reflect an older naming convention)
+
+## Code and repository layout
+
+```text
+configs/       full.yaml and lite.yaml experiment configs (results above use lite.yaml)
+data/          Dataset citation and download instructions (raw CSVs and .npy arrays are ignored)
+figures/       Confusion matrices, training curves, and 5-model Macro F1 comparison chart
+notebooks/     01_full_scale_experiment.ipynb, 02_lightweight_experiment.ipynb, plant_stress_colab.ipynb
+results/       Test metrics JSON, 5-model comparison CSV, training histories, dataset metadata
+scripts/       prepare_data.py, train.py, evaluate.py, explain.py
+src/           plant_stress Python package (preprocessing, sequences, models, training, evaluation, XAI)
+tests/         Unit tests (pytest)
+```
+
+Note: SHAP / temporal attention outputs (`scripts/explain.py`) were not generated in the 200-county CPU run above.
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+pip install -e .
+python -m pytest tests/ -v
+```
+
+To reproduce the 200-county run after configuring Kaggle credentials (see [data/README.md](data/README.md)):
+
+```bash
+python scripts/prepare_data.py --config configs/lite.yaml --download
+python scripts/train.py --config configs/lite.yaml --all-models
+python scripts/evaluate.py --config configs/lite.yaml --model residual_bilstm_attention
+python scripts/explain.py --config configs/lite.yaml --model residual_bilstm_attention
+```
+
+`notebooks/plant_stress_colab.ipynb` clones this repository directly for GPU execution on Google Colab. Raw data, processed `.npy` arrays, and model checkpoints (`.pt`, `.pkl`) are excluded via `.gitignore`.

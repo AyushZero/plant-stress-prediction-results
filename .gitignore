@@ -1,0 +1,50 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+.pytest_cache/
+
+# Data (raw is too large to commit; processed arrays too)
+data/raw/
+data/processed/*.npy
+data/processed/*.pkl
+
+# Model checkpoints (large binaries)
+artifacts/models/*.pt
+artifacts/models/*.pkl
+
+# Logs
+artifacts/logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Kaggle credentials (NEVER commit these)
+kaggle.json
+~/.kaggle/
+
+# Environment variables
+.env
